@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -39,4 +40,24 @@ public class AccountController {
         return ResponseEntity.ok(accountDto);
     }
 
+    //Withdraw Rest API
+    @PutMapping("/{id}/withdraw")
+    public ResponseEntity<AccountDto> withdraw(@PathVariable Long id, @RequestBody Map<String,Double> request){
+        AccountDto accountDto=accountService.withdraw(id,request.get("amount"));
+        return ResponseEntity.ok(accountDto);
+    }
+
+    //Get All Accounts
+    @GetMapping("/getAllAccounts")
+    public ResponseEntity<List<AccountDto>> getAllAccounts(){
+        List<AccountDto> accounts=accountService.getAllAccounts();
+        return ResponseEntity.ok(accounts);
+    }
+
+    //Delete account rest api
+    @DeleteMapping("/{id}/delete")
+    public ResponseEntity<String> deleteAccount(@PathVariable Long id){
+        accountService.deleteAccount(id);
+        return ResponseEntity.ok("Account deleted");
+    }
 }
